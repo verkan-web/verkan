@@ -82,13 +82,14 @@ function buildWeek(weekEl, schedule) {
 
   for (const d of WEEK_ORDER) {
     const blocks = schedule.offBlocks.filter((b) => b.day === d);
+    const busy = schedule.busyDays.includes(d);
     const li = document.createElement("li");
     li.className = "day";
 
     const brick = document.createElement("div");
     brick.className = "day__brick";
     brick.append(brickPicture("red"));
-    if (blocks.length) brick.append(brickPicture("amber", "day__half"));
+    if (blocks.length || busy) brick.append(brickPicture("amber", "day__half"));
 
     const name = document.createElement("span");
     name.className = "day__name";
@@ -99,7 +100,7 @@ function buildWeek(weekEl, schedule) {
     note.className = "day__note";
     const visible = blocks.length
       ? blocks.map((b) => `Off ${fmtHour(b.start)} to ${fmtHour(b.end)}`).join(", ")
-      : "Around";
+      : busy ? "Busier" : "Around";
     note.textContent = visible;
     note.setAttribute("aria-hidden", "true");
 
@@ -107,7 +108,7 @@ function buildWeek(weekEl, schedule) {
     spoken.className = "visually-hidden";
     spoken.textContent = blocks.length
       ? `${DAY_LONG[d]}: away ${blocks.map((b) => `${fmtHour(b.start)} to ${fmtHour(b.end)} ${schedule.tzLabel}`).join(", ")}, around the rest of the day`
-      : `${DAY_LONG[d]}: around`;
+      : `${DAY_LONG[d]}: ${busy ? "busier, replies may be slower" : "around"}`;
 
     li.append(brick, name, note, spoken);
     frag.append(li);
@@ -165,12 +166,13 @@ export function startAvailability(root, schedule) {
     }
 
     const block = schedule.offBlocks.find((b) => b.day === p.weekday && p.hour >= b.start && p.hour < b.end);
-    const state = block ? "off" : "on";
+    const busy = schedule.busyDays.includes(p.weekday);
+    const state = block ? "off" : busy ? "busy" : "on";
     if (statusEl.dataset.state !== state) {
       statusEl.dataset.state = state;
       statusText.textContent = block
         ? `Away right now, back around ${fmtHour(block.end)} ${schedule.tzLabel}`
-        : "Usually around";
+        : busy ? "Busier today, replies may be slower" : "Usually around";
     }
   }
 

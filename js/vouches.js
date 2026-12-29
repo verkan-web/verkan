@@ -61,3 +61,45 @@ export function renderVouches(listEl, vouches) {
 
   listEl.replaceChildren(frag);
 }
+
+// Builds the grid of X screenshots from the posts list in data/vouches.js.
+// The block stays hidden until at least one screenshot has loaded, so a missing file never shows as a broken image.
+
+export function renderPosts(listEl, posts) {
+  if (!listEl) return;
+  const block = listEl.closest("[data-posts]");
+  const frag = document.createDocumentFragment();
+
+  for (const p of posts) {
+    const li = document.createElement("li");
+    li.className = "post";
+    const figure = document.createElement("figure");
+
+    const img = document.createElement("img");
+    img.alt = "";
+    img.width = p.width;
+    img.height = p.height;
+    img.addEventListener("load", () => {
+      if (!block.hidden) return;
+      block.hidden = false;
+      window.ScrollTrigger?.refresh();
+    });
+    img.addEventListener("error", () => li.remove());
+    img.src = p.image;
+    img.decoding = "async";
+
+    const caption = document.createElement("figcaption");
+    caption.className = "post__text";
+    caption.append(`“${p.text}” `);
+    const who = document.createElement("span");
+    who.className = "post__who";
+    who.textContent = `${p.name}, @${p.handle}`;
+    caption.append(who);
+
+    figure.append(img, caption);
+    li.append(figure);
+    frag.append(li);
+  }
+
+  listEl.replaceChildren(frag);
+}
