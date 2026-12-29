@@ -166,7 +166,7 @@ export function initMotion() {
     once: true,
     onEnter: (batch) => gsap.fromTo(batch, { opacity: 0, y: 40, yPercent: 0 }, { opacity: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.1 }),
   });
-  ScrollTrigger.batch(".project, .post", {
+  ScrollTrigger.batch(".project", {
     start: "top 92%",
     once: true,
     onEnter: (batch) => gsap.fromTo(batch, { opacity: 0, y: 32, yPercent: 0 }, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08 }),

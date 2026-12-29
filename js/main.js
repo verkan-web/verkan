@@ -1,6 +1,6 @@
-import { vouches, posts } from "../data/vouches.js";
+import { vouches } from "../data/vouches.js";
 import { schedule } from "../data/schedule.js";
-import { renderVouches, renderPosts } from "./vouches.js";
+import { renderVouches } from "./vouches.js";
 import { startAvailability } from "./availability.js";
 import { initNav } from "./nav.js";
 import { initMotion } from "./motion.js";
@@ -8,7 +8,6 @@ import { initMotion } from "./motion.js";
 function init() {
   window.__vkReady = true;
   renderVouches(document.querySelector("[data-vouch-list]"), vouches);
-  renderPosts(document.querySelector("[data-post-list]"), posts);
   const avail = document.querySelector("#availability");
   if (avail) startAvailability(avail, schedule);
   initNav();
