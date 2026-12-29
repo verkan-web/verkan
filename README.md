@@ -29,8 +29,7 @@ Design rules and the reasoning behind them are in `DESIGN.md`.
 
 ## Add a vouch from X
 
-1. Crop the post out of a screenshot and save it in `assets/vouches/posts/`.
-2. Add a line to `posts` in `data/vouches.js` with the image size and the exact text.
+Copy one of the `xHandle` blocks in `data/vouches.js` and fill in the name, handle and exact text. No image needed.
 
 ## Change your hours
 

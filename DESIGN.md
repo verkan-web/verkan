@@ -79,7 +79,7 @@ Shadows are tinted with Cola Ink or Cola Red Deep, never neutral black.
 - Intro: one large statement with an inline pill image, then four numbers in two offset pairs (not cards).
 - Selected work: hairline rows (name, what I did, member count), then creator names set large. No cards.
 - What I do: gapless 4-column bento, dense flow, exactly 5 cells.
-- Vouches: 5/7 split. Left column pinned (title and the point render), right column of four quotes scrolls past. Screenshots of X posts follow in a two-column grid.
+- Vouches: 5/7 split. Left column pinned (title and the point render), right column of quotes scrolls past. Text vouches from X follow in the same style, without a headshot.
 - Availability: clock and status left, note right, then the full-width brick row with the sit render perched on it.
 - Closing: red field, giant type behind the wave render, CTA pill, then a one-line footer.
 - Every multi-column layout becomes a single column under 768px. No horizontal scroll at 320px.
