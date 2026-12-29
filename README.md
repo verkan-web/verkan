@@ -27,10 +27,16 @@ Design rules and the reasoning behind them are in `DESIGN.md`.
 1. Save their Roblox headshot as a PNG in `assets/vouches/`.
 2. Open `data/vouches.js`, copy one of the blocks and fill in name, username, Roblox user ID, image path and quote.
 
+## Add a vouch from X
+
+1. Crop the post out of a screenshot and save it in `assets/vouches/posts/`.
+2. Add a line to `posts` in `data/vouches.js` with the image size and the exact text.
+
 ## Change your hours
 
 Edit `offBlocks` in `data/schedule.js`. Hours are 24-hour Toronto time, days are 0 = Sunday to 6 = Saturday.
-Any day with an off block gets the half amber brick automatically.
+Days in `busyDays` are marked as busier, with no set hours.
+Any day with an off block or in `busyDays` gets the half amber brick automatically.
 
 ## Re-render the avatar
 

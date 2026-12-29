@@ -47,7 +47,7 @@ A loud, single-minded campaign page. The top and bottom of the page are a deep c
 - **Cool White** (#F2F3F3): Page canvas between the bookends, text on red (6.2:1 on Cola Red).
 - **Paper** (#FBFBFB): Inner core of bezel cards.
 - **On-Red Muted** (#EED7D6): Secondary text on Cola Red (4.9:1).
-- **Can Amber** (#F5B21B): The single accent. Fill only (status, the Tuesday half brick, small highlights), always with Cola Ink on top. Never amber text on white or red.
+- **Can Amber** (#F5B21B): The single accent. Fill only (status, the half bricks on Tuesday, Saturday and Sunday, small highlights), always with Cola Ink on top. Never amber text on white or red.
 - **Hairline** (rgba(30, 11, 7, 0.08)): Bezel rings and dividers.
 
 Shadows are tinted with Cola Ink or Cola Red Deep, never neutral black.
@@ -66,7 +66,7 @@ Shadows are tinted with Cola Ink or Cola Red Deep, never neutral black.
 - **Bezel card (double bezel):** outer shell with a hairline ring, 6px padding, 28px radius, faint ink tint; inner core with its own fill, an inset top highlight and a 22px radius (concentric). Used only in the bento, where the cards are the content.
 - **Chips:** 32px pills, hairline ring, Geist 500 at 0.8125rem. On red, a white 14% fill.
 - **Squircle headshots:** 64px, `border-radius: 34%`, Roblox headshots on a Cool White fill.
-- **Studded bricks:** the week row. Classic Roblox parts rendered in Blender with verkan's own 2008-era Studs surface (diffuse multiplied over the part colour, plus its normal map): Bright red #C4281C, and Can Amber for days with an off block. A day with an off block shows the amber sprite clipped to its right half. The UI card uses a top-down render of the same Studs surface as a baseplate tile.
+- **Studded bricks:** the week row. Classic Roblox parts rendered in Blender with verkan's own 2008-era Studs surface (diffuse multiplied over the part colour, plus its normal map): Bright red #C4281C, and Can Amber for days with an off block or marked busier. Those days show the amber sprite clipped to its right half. The UI card uses a top-down render of the same Studs surface as a baseplate tile.
 - **Nav:** floating glass pill 16px below the top edge, dark ink glass (`rgba(30,11,7,0.55)` with 18px blur and saturate), white text, inner 1px highlight. Height 56px. Mobile: a hamburger whose two bars rotate into an X, opening a full-screen ink glass overlay; links slide up from a mask with a 60ms stagger.
 - **Status:** a single amber or white dot that means something (around or away), next to plain text.
 - **Loading:** images reserve their box with width and height; the clock renders server-free from the first frame, no spinners anywhere.
@@ -76,9 +76,10 @@ Shadows are tinted with Cola Ink or Cola Red Deep, never neutral black.
 - Max content width 1360px, 16px side gutter on phones, `clamp(20px, 4vw, 56px)` above.
 - Section rhythm `clamp(6rem, 14vw, 12rem)` top and bottom, bottom slightly larger.
 - Hero: full-bleed `min-height: 100dvh`. Giant type centered behind, figure centered slightly right and anchored to the floor, copy block bottom left.
-- Intro: one large statement with an inline pill image, then three numbers on an offset 3-column grid (not cards).
+- Intro: one large statement with an inline pill image, then four numbers in two offset pairs (not cards).
+- Selected work: hairline rows (name, what I did, member count), then creator names set large. No cards.
 - What I do: gapless 4-column bento, dense flow, exactly 5 cells.
-- Vouches: 5/7 split. Left column pinned (title and the point render), right column of four quotes scrolls past.
+- Vouches: 5/7 split. Left column pinned (title and the point render), right column of four quotes scrolls past. Screenshots of X posts follow in a two-column grid.
 - Availability: clock and status left, note right, then the full-width brick row with the sit render perched on it.
 - Closing: red field, giant type behind the wave render, CTA pill, then a one-line footer.
 - Every multi-column layout becomes a single column under 768px. No horizontal scroll at 320px.

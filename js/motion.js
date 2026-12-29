@@ -166,6 +166,11 @@ export function initMotion() {
     once: true,
     onEnter: (batch) => gsap.fromTo(batch, { opacity: 0, y: 40, yPercent: 0 }, { opacity: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.1 }),
   });
+  ScrollTrigger.batch(".project, .post", {
+    start: "top 92%",
+    once: true,
+    onEnter: (batch) => gsap.fromTo(batch, { opacity: 0, y: 32, yPercent: 0 }, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08 }),
+  });
   gsap.fromTo(
     "[data-point] img",
     { scale: 0.86, rotate: -3, transformOrigin: "50% 80%" },
